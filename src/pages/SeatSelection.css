@@ -1,0 +1,81 @@
+.seat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+    justify-items: center;
+}
+
+/* Add a gap for the aisle */
+.seat-grid>button:nth-child(5n + 3) {
+    margin-right: 2rem;
+}
+
+.seat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.seat-number {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+    font-weight: 600;
+}
+
+.seat-icon {
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Colors based on states */
+.seat-btn.available,
+.seat-icon.available {
+    color: var(--text-muted);
+}
+
+.seat-btn.available:hover {
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.seat-btn.selected,
+.seat-icon.selected {
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
+}
+
+.seat-btn.selected:hover {
+    transform: translateY(-2px);
+}
+
+.seat-btn.booked,
+.seat-icon.booked {
+    color: var(--danger);
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
